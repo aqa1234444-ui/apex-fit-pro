@@ -1,0 +1,2501 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e63946" />
+    <title>APEX FIT PRO | المنصة الهندسية الشاملة للتدريب والتغذية</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #090c12;
+        --bg-card: #121722;
+        --primary: #e63946;
+        --primary-glow: rgba(230, 57, 70, 0.35);
+        --accent: #f59e0b;
+        --success: #10b981;
+        --info: #38bdf8;
+        --purple: #a855f7;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #232c3d;
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Cairo", Tahoma, sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg-dark);
+        color: var(--text-main);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(9, 12, 18, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0.85rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .logo {
+        font-size: 1.45rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .status-pill {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.65rem;
+        border-radius: 99px;
+        background: rgba(16, 185, 129, 0.14);
+        color: var(--success);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        font-weight: 700;
+      }
+      .status-pill.offline {
+        background: rgba(245, 158, 11, 0.14);
+        color: var(--accent);
+        border-color: rgba(245, 158, 11, 0.3);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 1.1rem;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.88rem;
+        transition: 0.2s;
+      }
+      nav a:hover {
+        color: #fff;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.65rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        transition: 0.22s ease;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.82rem;
+        border-radius: 8px;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 4px 18px var(--primary-glow);
+      }
+      .btn-primary:hover {
+        background: #d62839;
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--text-main);
+        border: 1px solid var(--border);
+      }
+      .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+      .btn-success {
+        background: var(--success);
+        color: #052e1e;
+      }
+      .btn-accent {
+        background: var(--accent);
+        color: #1e1302;
+      }
+
+      .section {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 2.3rem;
+      }
+      .section-badge {
+        display: inline-block;
+        padding: 0.28rem 0.9rem;
+        background: rgba(230, 57, 70, 0.12);
+        color: var(--primary);
+        border: 1px solid rgba(230, 57, 70, 0.3);
+        border-radius: 99px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 0.7rem;
+      }
+      .section-header h2 {
+        font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+      }
+      .section-header p {
+        color: var(--text-muted);
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 0.96rem;
+      }
+
+      .hero {
+        padding: 4.5rem 1.5rem 4rem;
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(230, 57, 70, 0.18),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(56, 189, 248, 0.1),
+            transparent 45%
+          );
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4.8vw, 3.3rem);
+        font-weight: 900;
+        line-height: 1.25;
+        margin-bottom: 1rem;
+      }
+      .hero h1 span {
+        color: var(--primary);
+      }
+      .hero p {
+        color: var(--text-muted);
+        max-width: 820px;
+        margin: 0 auto 2rem;
+        font-size: 1.06rem;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 1rem;
+        max-width: 1000px;
+        margin: 3rem auto 0;
+      }
+      .stat-box {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 1.1rem;
+        border-radius: var(--radius);
+      }
+      .stat-box strong {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--accent);
+      }
+      .stat-box span {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.7rem;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1.8rem;
+        align-items: start;
+      }
+      .grid-equal {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      @media (max-width: 920px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.86rem;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+        color: #cbd5e1;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        border-radius: 10px;
+        background: #0a0d14;
+        border: 1px solid var(--border);
+        color: #fff;
+        font-size: 0.92rem;
+        outline: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--primary);
+      }
+
+      .injury-box {
+        background: rgba(245, 158, 11, 0.06);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .injury-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 0.6rem;
+      }
+      .check-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.85rem;
+        background: #0d1119;
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .check-pill input {
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+      }
+
+      .metrics-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.7rem;
+        margin: 1rem 0;
+      }
+      .metric-pill {
+        background: #090c12;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.8rem;
+        text-align: center;
+      }
+      .metric-pill small {
+        display: block;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+      }
+      .metric-pill b {
+        font-size: 1.15rem;
+        color: var(--accent);
+      }
+      .macros-bar {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        padding: 0.85rem 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        font-size: 0.88rem;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        justify-content: center;
+        margin-bottom: 1.2rem;
+      }
+      .chip {
+        padding: 0.48rem 1rem;
+        border-radius: 99px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: 0.2s;
+      }
+      .chip.active,
+      .chip:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+      .tag-row {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.8rem;
+      }
+      .tag {
+        font-size: 0.75rem;
+        padding: 0.22rem 0.65rem;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cbd5e1;
+        font-weight: 600;
+      }
+      .tag.accent {
+        background: rgba(245, 158, 11, 0.16);
+        color: var(--accent);
+      }
+      .tag.safe {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--success);
+      }
+      .tag.warn {
+        background: rgba(230, 57, 70, 0.18);
+        color: #ff7b86;
+      }
+
+      .gym-console {
+        background: linear-gradient(160deg, #151c29, #0e131d);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: var(--radius);
+        padding: 1.8rem;
+      }
+      .timer-display {
+        font-size: 2.8rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: var(--info);
+        text-align: center;
+        letter-spacing: 2px;
+        margin: 0.5rem 0;
+      }
+      .exercise-row {
+        background: #0b0f17;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .exercise-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .exercise-log {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .exercise-log input,
+      .exercise-log select {
+        background: #141a26;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 0.4rem 0.6rem;
+        border-radius: 8px;
+        width: 92px;
+        font-size: 0.85rem;
+      }
+
+      /* AI Coach Box */
+      .ai-chat-box {
+        background: #0a0e16;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        border-radius: 14px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+      }
+      .ai-messages {
+        max-height: 280px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+        padding-left: 0.4rem;
+      }
+      .msg {
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        max-width: 90%;
+        line-height: 1.6;
+      }
+      .msg.user {
+        background: rgba(230, 57, 70, 0.16);
+        border: 1px solid rgba(230, 57, 70, 0.3);
+        align-self: flex-start;
+      }
+      .msg.bot {
+        background: rgba(168, 85, 247, 0.12);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        align-self: flex-end;
+        color: #e2e8f0;
+      }
+
+      .control-bar {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+        background: var(--bg-card);
+        padding: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+      }
+      .toggle-btn {
+        padding: 0.55rem 1.15rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #0b0f17;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+      .toggle-btn.active {
+        background: var(--accent);
+        color: #1a1001;
+        border-color: var(--accent);
+      }
+      .toggle-btn.ramadan-active {
+        background: var(--purple);
+        color: #fff;
+        border-color: var(--purple);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+      }
+      th,
+      td {
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+      }
+      th {
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+
+      .badges-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+      .badge-item {
+        background: #0b0f17;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        text-align: center;
+        opacity: 0.45;
+        transition: 0.3s;
+      }
+      .badge-item.unlocked {
+        opacity: 1;
+        border-color: var(--accent);
+        background: rgba(245, 158, 11, 0.08);
+      }
+      .badge-item .icon {
+        font-size: 1.8rem;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1.2rem;
+      }
+      .course-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .course-card.free-tier {
+        border-color: var(--success);
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.12);
+      }
+      .price-tag {
+        font-size: 1.9rem;
+        font-weight: 900;
+        margin: 0.6rem 0;
+      }
+      .price-tag span {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .progress-bar-bg {
+        height: 12px;
+        background: #090c12;
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 0.9rem 0;
+        border: 1px solid var(--border);
+      }
+      .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        width: 0%;
+        transition: 0.5s;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 3000;
+        padding: 1rem;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        max-width: 540px;
+        width: 100%;
+        padding: 1.8rem;
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .close-modal {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .pay-option {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 0.7rem;
+        cursor: pointer;
+        background: #0b0f17;
+      }
+      .pay-option:hover {
+        border-color: var(--primary);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2.2rem 1.5rem;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <div style="display: flex; align-items: center; gap: 0.8rem">
+          <div class="logo" dir="ltr">⚡ APEX <span>FIT PRO</span></div>
+          <span class="status-pill" id="networkStatus">● متصل بالسيرفر</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#assessment">التشخيص والفلتر الطبي</a></li>
+            <li><a href="#workouts">التمارين والمعدات</a></li>
+            <li><a href="#gym-companion">مرافق الجيم</a></li>
+            <li><a href="#ai-coach">المدرب الذكي AI</a></li>
+            <li><a href="#nutrition">التغذية ورمضان</a></li>
+            <li><a href="#courses">الكورسات</a></li>
+          </ul>
+        </nav>
+        <button
+          class="btn btn-primary btn-sm"
+          id="authHeaderBtn"
+          onclick="openModal('authModal')"
+        >
+          تسجيل / دخول
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="section-badge">
+        الإصدار الكامل Full-Stack — قاعدة بيانات SQLite + مدرب ذكاء اصطناعي
+      </div>
+      <h1>
+        منظومتك الشاملة في <span>كمال الأجسام واللياقة</span> بمستوى هندسي متقدم
+      </h1>
+      <p>
+        تغطي البوديبيلدنغ، الفيتنس، الكروس فيت، القوة، والتحمل لجميع الفئات
+        (الشباب، الرجال، الفتيات، المراهقين، كبار السن). احفظ تقدمك في قاعدة
+        البيانات، استشر المدرب الذكي، وشاهد الصور التوضيحية للتمارين.
+      </p>
+      <div class="hero-actions">
+        <a href="#assessment" class="btn btn-primary">ابدأ التشخيص المجاني</a>
+        <a href="#ai-coach" class="btn btn-outline">اسأل المدرب الذكي AI</a>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <strong>SQLite</strong><span>حفظ دائم لحسابك وقياساتك</span>
+        </div>
+        <div class="stat-box">
+          <strong>AI Coach</strong><span>مستشار ذكي مرتبط بإصاباتك</span>
+        </div>
+        <div class="stat-box">
+          <strong>PWA</strong><span>قابل للتثبيت على الموبايل</span>
+        </div>
+        <div class="stat-box">
+          <strong>0$</strong><span>الكورس الأول مجاني دائماً</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Smart Assessment -->
+    <section id="assessment" class="section">
+      <div class="section-header">
+        <span class="section-badge">1. التشخيص الذكي والوقاية من الإصابات</span>
+        <h2>بيانات المتدرب + الفلتر الطبي الآمن</h2>
+        <p>
+          تُحفظ بياناتك في حسابك على السيرفر ليواكبك النظام والمدرب الذكي في كل
+          جلسة.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <form class="card" id="assessmentForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>الاسم</label
+              ><input
+                type="text"
+                id="userName"
+                placeholder="مثال: علي حسين"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>الفئة</label>
+              <select id="userCategory">
+                <option value="youth">الشباب والرجال (19-49)</option>
+                <option value="women">الفتيات والنساء</option>
+                <option value="teens">المراهقين (13-18)</option>
+                <option value="seniors">كبار السن (+50)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>العمر (سنة)</label
+              ><input
+                type="number"
+                id="userAge"
+                min="12"
+                max="90"
+                value="26"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>الوزن (كغم)</label
+              ><input
+                type="number"
+                id="userWeight"
+                min="30"
+                max="220"
+                value="78"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>الطول (سم)</label
+              ><input
+                type="number"
+                id="userHeight"
+                min="120"
+                max="220"
+                value="176"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>التخصص</label>
+              <select id="userDiscipline">
+                <option value="bodybuilding">
+                  كمال الأجسام (Bodybuilding)
+                </option>
+                <option value="fitness">فيتنس ونحت الجسم</option>
+                <option value="crossfit">كروس فيت (CrossFit)</option>
+                <option value="physical">اللياقة البدنية الشاملة</option>
+                <option value="strength">القوة القصوى (Strength)</option>
+                <option value="endurance">التحمل البدني (Endurance)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المعدات المتاحة</label>
+              <select id="userEquipment">
+                <option value="gym">تمارين في الصالة (شامل)</option>
+                <option value="home">تمارين في المنزل</option>
+                <option value="machines">تمارين الآلات (Machines)</option>
+                <option value="barbell">الشفت والأوزان الحرة (Barbell)</option>
+                <option value="dumbbells">الدامبلز فقط</option>
+                <option value="bodyweight">حرة بوزن الجسم فقط</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الهدف</label>
+              <select id="userGoal">
+                <option value="bulk">بناء عضلي وضخامة</option>
+                <option value="cut">تنشيف وحرق دهون</option>
+                <option value="maintain">ثبات ولياقة صحية</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="injury-box">
+            <strong style="color: var(--accent); font-size: 0.9rem"
+              >🩺 الفلتر الطبي (هل تعاني من أي من التالي؟):</strong
+            >
+            <div class="injury-grid">
+              <label class="check-pill"
+                ><input type="checkbox" name="injury" value="knee" /> ألم في
+                الركبة</label
+              >
+              <label class="check-pill"
+                ><input type="checkbox" name="injury" value="back" /> ألم أسفل
+                الظهر</label
+              >
+              <label class="check-pill"
+                ><input type="checkbox" name="injury" value="shoulder" /> ألم في
+                الكتف</label
+              >
+              <label class="check-pill"
+                ><input type="checkbox" name="injury" value="bp" /> ضغط دم /
+                سكري</label
+              >
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            تحليل وحفظ البيانات في حسابي
+          </button>
+        </form>
+
+        <div class="card">
+          <h3>التحليل الحيوي والتوصية الهندسية</h3>
+          <p
+            id="resultIntro"
+            style="
+              color: var(--text-muted);
+              font-size: 0.9rem;
+              margin-top: 0.3rem;
+            "
+          >
+            املأ بياناتك واضغط على تحليل وحفظ البيانات.
+          </p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <small>مؤشر الكتلة BMI</small><b id="bmiVal">--</b>
+            </div>
+            <div class="metric-pill">
+              <small>السعرات اليومية</small><b id="calVal">--</b>
+            </div>
+            <div class="metric-pill">
+              <small>الماء المطلوب</small><b id="waterVal">--</b>
+            </div>
+          </div>
+          <div class="macros-bar">
+            <span>بروتين: <strong id="protVal">--</strong> جم</span>
+            <span>كارب: <strong id="carbVal">--</strong> جم</span>
+            <span>دهون: <strong id="fatVal">--</strong> جم</span>
+          </div>
+          <div
+            id="safetyAlertBox"
+            style="
+              background: rgba(16, 185, 129, 0.08);
+              border: 1px solid rgba(16, 185, 129, 0.25);
+              padding: 0.95rem;
+              border-radius: 10px;
+              margin-bottom: 1rem;
+            "
+          >
+            <strong
+              style="color: var(--success); display: block; font-size: 0.9rem"
+              >الحالة الطبية والتكيّف:</strong
+            >
+            <p id="safetyMessage" style="font-size: 0.87rem; color: #cbd5e1">
+              لم يتم تحديد إصابات — جميع التمارين الأساسية مفتوحة.
+            </p>
+          </div>
+          <div
+            style="
+              background: #0a0d14;
+              border: 1px solid var(--border);
+              padding: 0.95rem;
+              border-radius: 10px;
+            "
+          >
+            <strong
+              style="color: var(--accent); display: block; font-size: 0.9rem"
+              >خطة الانطلاق (الكورس 1 المجاني):</strong
+            >
+            <p
+              id="planRecommendation"
+              style="font-size: 0.87rem; color: var(--text-muted)"
+            >
+              سيتم ترشيح جدولك هنا وتجهيزه في مرافق الجيم بالأسفل.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Workouts Library -->
+    <section id="workouts" class="section">
+      <div class="section-header">
+        <span class="section-badge">2. مكتبة التمارين المصنفة</span>
+        <h2>برامج لكل المعدات، التخصصات، والفئات</h2>
+      </div>
+      <div class="filter-group" id="equipmentFilters">
+        <button class="chip active" data-filter="all">الكل</button>
+        <button class="chip" data-filter="gym">في الصالة</button>
+        <button class="chip" data-filter="home">في المنزل</button>
+        <button class="chip" data-filter="machines">الآلات</button>
+        <button class="chip" data-filter="barbell">الشفت والأوزان</button>
+        <button class="chip" data-filter="dumbbells">الدامبلز فقط</button>
+        <button class="chip" data-filter="bodyweight">حرة بوزن الجسم</button>
+      </div>
+      <div class="filter-group" id="categoryFilters">
+        <button class="chip active" data-cat="all">جميع الفئات</button>
+        <button class="chip" data-cat="youth">الشباب والرجال</button>
+        <button class="chip" data-cat="women">الفتيات</button>
+        <button class="chip" data-cat="teens">المراهقين</button>
+        <button class="chip" data-cat="seniors">كبار السن</button>
+      </div>
+      <div class="grid-equal" id="workoutsContainer"></div>
+    </section>
+
+    <!-- 3. In-Gym Companion + Exercise Image Preview -->
+    <section id="gym-companion" class="section">
+      <div class="section-header">
+        <span class="section-badge"
+          >3. أدوات أثناء التمرين + الصور التوضيحية</span
+        >
+        <h2>مرافق الجيم الحي: المؤقت، التبديل، الصور، وتطوير الأوزان</h2>
+      </div>
+      <div class="grid-2">
+        <div class="gym-console">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 0.5rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <h3 id="activeWorkoutTitle" style="color: var(--info)">
+                برنامج البناء
+              </h3>
+              <small id="activeInjuryNotice" style="color: var(--accent)"
+                >الفلتر الطبي نشط</small
+              >
+            </div>
+            <span class="tag safe">الزيادة التدريجية مفعّلة</span>
+          </div>
+          <div id="activeExercisesList"></div>
+          <div
+            id="overloadSuggestionBox"
+            style="
+              background: rgba(56, 189, 248, 0.1);
+              border: 1px solid rgba(56, 189, 248, 0.3);
+              padding: 0.9rem;
+              border-radius: 10px;
+              margin-top: 1rem;
+              font-size: 0.88rem;
+            "
+          >
+            💡 سجّل وزنك وتكرارك واختر "سهل" ليقترح عليك النظام الوزن الجديد
+            تلقائياً.
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center">
+          <h3>⏱️ مؤقت الراحة الذكي</h3>
+          <div class="timer-display" id="timerDisplay">01:00</div>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 0.5rem;
+              flex-wrap: wrap;
+              margin-bottom: 1.2rem;
+            "
+          >
+            <button class="btn btn-outline btn-sm" onclick="setTimer(30)">
+              30 ث
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="setTimer(60)">
+              60 ث
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="setTimer(120)">
+              120 ث
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="setTimer(180)">
+              180 ث
+            </button>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 0.8rem">
+            <button class="btn btn-primary" onclick="startTimer()">
+              ابدأ الراحة
+            </button>
+            <button class="btn btn-outline" onclick="pauseTimer()">
+              إيقاف
+            </button>
+            <button class="btn btn-outline" onclick="resetTimer()">
+              إعادة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AI Coach Section -->
+    <section id="ai-coach" class="section">
+      <div class="section-header">
+        <span class="section-badge"
+          >4. المدرب الذكي بالذكاء الاصطناعي (AI Coach)</span
+        >
+        <h2>اسأل مدربك الشخصي في أي وقت</h2>
+        <p>
+          يقرأ عمرك ووزنك وإصاباتك من قاعدة البيانات تلقائياً ويجيبك فوراً عن
+          بدائل التمارين والأكل والمكملات.
+        </p>
+      </div>
+
+      <div class="card" style="max-width: 900px; margin: 0 auto">
+        <div
+          style="
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+          "
+        >
+          <button
+            class="chip"
+            onclick="
+              askQuickCoach('ما هو أفضل بديل للسكوات إذا عندي ألم ركبة؟')
+            "
+          >
+            بديل السكوات للركبة؟
+          </button>
+          <button
+            class="chip"
+            onclick="
+              askQuickCoach(
+                'أكلت وجبة دسمة اليوم، كيف أعوضها دون تخريب الدايت؟',
+              )
+            "
+          >
+            أكلت وجبة دسمة كيف أعوض؟
+          </button>
+          <button
+            class="chip"
+            onclick="askQuickCoach('ما هي المكملات المناسبة لعمري وهدفي؟')"
+          >
+            المكملات المناسبة لعمري؟
+          </button>
+        </div>
+
+        <div class="ai-chat-box">
+          <div class="ai-messages" id="aiMessages">
+            <div class="msg bot">
+              أهلاً بك! أنا مدربك الذكي في APEX FIT PRO. أخبرني بسؤالك وسأجيبك
+              بناءً على ملفك الصحي والرياضي.
+            </div>
+          </div>
+          <form id="aiCoachForm" style="display: flex; gap: 0.6rem">
+            <input
+              type="text"
+              id="aiQuestionInput"
+              placeholder="اكتب سؤالك هنا (مثلاً: كيف أزيد وزن الصدر؟ أو بديل صدر الدجاج؟)..."
+              style="
+                flex: 1;
+                padding: 0.75rem 1rem;
+                border-radius: 10px;
+                background: #121722;
+                border: 1px solid var(--border);
+                color: #fff;
+                outline: none;
+              "
+              required
+            />
+            <button type="submit" class="btn btn-primary">إرسال</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Smart Nutrition -->
+    <section id="nutrition" class="section">
+      <div class="section-header">
+        <span class="section-badge">5. محرك التغذية الواقعي والذكي</span>
+        <h2>أنظمة غذائية لكل الفئات (رمضان + اقتصادي + قائمة مشتريات)</h2>
+      </div>
+      <div class="control-bar">
+        <div>
+          <button
+            class="toggle-btn active"
+            id="btnNormalMode"
+            onclick="setRamadanMode(false)"
+          >
+            ☀️ الأيام العادية
+          </button>
+          <button
+            class="toggle-btn"
+            id="btnRamadanMode"
+            onclick="setRamadanMode(true)"
+          >
+            🌙 وضع رمضان والصيام
+          </button>
+        </div>
+        <div>
+          <button
+            class="toggle-btn active"
+            id="btnBudgetEco"
+            onclick="setBudgetMode('eco')"
+          >
+            🏠 اقتصادي (أكل البيت)
+          </button>
+          <button
+            class="toggle-btn"
+            id="btnBudgetPro"
+            onclick="setBudgetMode('pro')"
+          >
+            🥗 متنوع / متقدم
+          </button>
+        </div>
+        <button class="btn btn-accent btn-sm" onclick="openGroceryModal()">
+          🛒 قائمة المشتريات الأسبوعية
+        </button>
+      </div>
+      <div class="grid-equal" id="nutritionContainer"></div>
+      <div class="card" style="margin-top: 1.8rem">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+          "
+        >
+          <h3>💊 دليل المكملات الواعي بالعمر</h3>
+          <span class="tag accent" id="suppAgeTag">الفئة الحالية</span>
+        </div>
+        <p
+          id="supplementsAdvice"
+          style="
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: 0.6rem;
+          "
+        ></p>
+      </div>
+    </section>
+
+    <!-- 6. Measurements & Badges -->
+    <section id="measurements" class="section">
+      <div class="section-header">
+        <span class="section-badge">6. التطور الحقيقي والتحفيز</span>
+        <h2>سجل المازورة الأسبوعية + أوسمة الالتزام</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📏 سجل قياسات المازورة (سم)</h3>
+          <form id="measureForm" style="margin-top: 1rem">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>الوزن (كغم)</label
+                ><input
+                  type="number"
+                  step="0.1"
+                  id="mWeight"
+                  value="78"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>الخصر (سم)</label
+                ><input
+                  type="number"
+                  step="0.5"
+                  id="mWaist"
+                  value="88"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>الصدر (سم)</label
+                ><input
+                  type="number"
+                  step="0.5"
+                  id="mChest"
+                  value="100"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>الذراع (سم)</label
+                ><input
+                  type="number"
+                  step="0.5"
+                  id="mArm"
+                  value="35"
+                  required
+                />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">
+              حفظ في قاعدة البيانات
+            </button>
+          </form>
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>الوزن</th>
+                <th>الخصر</th>
+                <th>الصدر</th>
+                <th>الذراع</th>
+              </tr>
+            </thead>
+            <tbody id="measureTableBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <h3>🏆 أوسمة وسلسلة الالتزام</h3>
+            <span class="tag accent" id="streakCounter">🔥 1 يوم</span>
+          </div>
+          <div class="badges-grid">
+            <div class="badge-item unlocked" id="badge1">
+              <span class="icon">🚀</span><strong>الانطلاقة الأولى</strong>
+            </div>
+            <div class="badge-item" id="badge2">
+              <span class="icon">🔥</span><strong>التزام 5 حصص</strong>
+            </div>
+            <div class="badge-item" id="badge3">
+              <span class="icon">📏</span><strong>دقة المازورة</strong>
+            </div>
+            <div class="badge-item" id="badge4">
+              <span class="icon">🏋️</span><strong>كاسر الأوزان</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Courses & Payment -->
+    <section id="courses" class="section">
+      <div class="section-header">
+        <span class="section-badge">7. الكورسات المتدرجة والدفع</span>
+        <h2>الكورس الأول مجاني.. والارتقاء برسوم رمزية</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="course-card free-tier">
+          <div>
+            <span class="tag safe">الكورس 1 - مجاني 100%</span>
+            <h3 style="margin-top: 0.6rem">التأسيس والتشخيص</h3>
+            <div class="price-tag" style="color: var(--success)">
+              0$ <span>/ 4 أسابيع</span>
+            </div>
+          </div>
+          <button
+            class="btn btn-success"
+            style="margin-top: 1.2rem"
+            onclick="alert('الكورس الأول مجاني ومفعّل لحسابك!')"
+          >
+            مفعّل مجاناً
+          </button>
+        </div>
+        <div class="course-card">
+          <div>
+            <span class="tag accent">الكورس 2 - رسوم رمزية</span>
+            <h3 style="margin-top: 0.6rem">التكيّف ورفع الكفاءة</h3>
+            <div class="price-tag">$2.99 <span>/ شهرياً</span></div>
+          </div>
+          <button
+            class="btn btn-outline"
+            style="margin-top: 1.2rem"
+            onclick="openPaymentModal(2, 2.99)"
+          >
+            ترقية إلى الكورس 2
+          </button>
+        </div>
+        <div class="course-card">
+          <div>
+            <span class="tag accent">الكورس 3 - متوسط</span>
+            <h3 style="margin-top: 0.6rem">الكثافة والنحت</h3>
+            <div class="price-tag">$4.99 <span>/ شهرياً</span></div>
+          </div>
+          <button
+            class="btn btn-outline"
+            style="margin-top: 1.2rem"
+            onclick="openPaymentModal(3, 4.99)"
+          >
+            ترقية إلى الكورس 3
+          </button>
+        </div>
+        <div class="course-card">
+          <div>
+            <span class="tag accent">الكورس 4+ - PRO</span>
+            <h3 style="margin-top: 0.6rem">الأداء التنافسي</h3>
+            <div class="price-tag">$7.99 <span>/ شهرياً</span></div>
+          </div>
+          <button
+            class="btn btn-outline"
+            style="margin-top: 1.2rem"
+            onclick="openPaymentModal(4, 7.99)"
+          >
+            ترقية إلى الكورس 4
+          </button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 2rem">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+          "
+        >
+          <div>
+            <h3 id="trackerTitle">لوحة متابعة المتدرب</h3>
+            <p
+              id="trackerSubtitle"
+              style="color: var(--text-muted); font-size: 0.9rem"
+            >
+              المستوى: الكورس 1 (مجاني)
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+            <button
+              class="btn btn-outline btn-sm"
+              id="freezeBtn"
+              onclick="toggleFreeze()"
+            >
+              ❄️ تجميد الكورس
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="logSession()">
+              + تسجيل حصة اليوم
+            </button>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+          "
+        >
+          <span
+            >الحصص المنجزة:
+            <strong id="sessionsCount" style="color: #fff">0</strong> / 12
+            حصة</span
+          >
+          <span id="progressPercent">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="imageModal">
+      <div class="modal-box" style="text-align: center">
+        <button class="close-modal" onclick="closeModal('imageModal')">
+          &times;
+        </button>
+        <h3 id="imgModalTitle" style="margin-bottom: 1rem">توضيح التمرين</h3>
+        <img
+          id="exercisePreviewImg"
+          src=""
+          alt="Exercise Illustration"
+          style="
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            min-height: 200px;
+            background: #090c12;
+          "
+        />
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="groceryModal">
+      <div class="modal-box">
+        <button class="close-modal" onclick="closeModal('groceryModal')">
+          &times;
+        </button>
+        <h3>🛒 قائمة المشتريات الأسبوعية</h3>
+        <div
+          id="groceryListItems"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 1rem;
+          "
+        ></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="paymentModal">
+      <div class="modal-box">
+        <button class="close-modal" onclick="closeModal('paymentModal')">
+          &times;
+        </button>
+        <h3 id="payModalTitle">ترقية الكورس</h3>
+        <p
+          id="payModalDesc"
+          style="
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 1.2rem;
+          "
+        ></p>
+        <div class="pay-option" onclick="completePayment('ZainCash')">
+          <strong>📱 زين كاش (ZainCash)</strong
+          ><span class="tag safe">العراق</span>
+        </div>
+        <div class="pay-option" onclick="completePayment('QiCard / SuperQi')">
+          <strong>💳 كي كارد / SuperQi</strong
+          ><span class="tag accent">محلي</span>
+        </div>
+        <div class="pay-option" onclick="completePayment('Visa / Mastercard')">
+          <strong>🌐 Visa / Mastercard</strong><span class="tag">دولي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="authModal">
+      <div class="modal-box">
+        <button class="close-modal" onclick="closeModal('authModal')">
+          &times;
+        </button>
+        <h3>حساب المتدرب (قاعدة البيانات)</h3>
+        <div style="display: flex; gap: 0.5rem; margin: 1rem 0">
+          <button
+            class="chip active"
+            id="tabRegBtn"
+            onclick="switchAuthTab('reg')"
+          >
+            إنشاء حساب جديد
+          </button>
+          <button
+            class="chip"
+            id="tabLoginBtn"
+            onclick="switchAuthTab('login')"
+          >
+            تسجيل دخول
+          </button>
+        </div>
+
+        <form id="registerForm">
+          <div class="form-group" style="margin-bottom: 0.8rem">
+            <label>الاسم الكامل</label
+            ><input type="text" id="regName" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0.8rem">
+            <label>رقم الهاتف أو البريد</label
+            ><input type="text" id="regContact" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem">
+            <label>كلمة المرور</label
+            ><input type="password" id="regPass" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            إنشاء حساب وتفعيل الكورس المجاني
+          </button>
+        </form>
+
+        <form id="loginForm" style="display: none">
+          <div class="form-group" style="margin-bottom: 0.8rem">
+            <label>رقم الهاتف أو البريد</label
+            ><input type="text" id="loginContact" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem">
+            <label>كلمة المرور</label
+            ><input type="password" id="loginPass" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            دخول إلى حسابي
+          </button>
+        </form>
+
+        <button
+          id="logoutBtn"
+          class="btn btn-outline"
+          style="width: 100%; margin-top: 0.8rem; display: none"
+          onclick="logoutUser()"
+        >
+          تسجيل الخروج
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        © 2026 APEX FIT PRO — منصة Python Flask + SQLite + AI Coach. الكورس
+        الأول مجاني دائماً.
+      </p>
+    </footer>
+
+    <script>
+      if (
+        "serviceWorker" in navigator &&
+        location.protocol.startsWith("http")
+      ) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      function updateNetworkUI() {
+        const el = document.getElementById("networkStatus");
+        if (navigator.onLine) {
+          el.textContent = "● متصل بالسيرفر";
+          el.classList.remove("offline");
+        } else {
+          el.textContent = "● وضع الأوفلاين نشط";
+          el.classList.add("offline");
+        }
+      }
+      window.addEventListener("online", updateNetworkUI);
+      window.addEventListener("offline", updateNetworkUI);
+      updateNetworkUI();
+
+      let state = {
+        loggedIn: false,
+        name: "زائر",
+        category: "youth",
+        age: 26,
+        weight: 78,
+        height: 176,
+        injuries: [],
+        sessions: 0,
+        streak: 1,
+        course: 1,
+        frozen: false,
+        ramadanMode: false,
+        budgetMode: "eco",
+        overloadUnlocked: false,
+        measurements: [
+          { date: "اليوم", w: 78, waist: 88, chest: 100, arm: 35 },
+        ],
+      };
+
+      // --- Hydrate Session from Flask SQLite ---
+      async function loadUserSession() {
+        try {
+          const res = await fetch("/api/me");
+          const data = await res.json();
+          if (data.logged_in && data.user) {
+            const u = data.user;
+            state.loggedIn = true;
+            state.name = u.name;
+            state.category = u.category;
+            state.age = u.age;
+            state.weight = u.weight;
+            state.height = u.height;
+            state.injuries = u.injuries || [];
+            state.sessions = u.sessions_count;
+            state.streak = u.streak;
+            state.course = u.course_level;
+            state.frozen = u.frozen;
+            state.overloadUnlocked = u.overload_unlocked;
+            if (data.measurements && data.measurements.length)
+              state.measurements = data.measurements;
+
+            document.getElementById("userName").value = u.name;
+            document.getElementById("userCategory").value = u.category;
+            document.getElementById("userAge").value = u.age;
+            document.getElementById("userWeight").value = u.weight;
+            document.getElementById("userHeight").value = u.height;
+            document.getElementById("userDiscipline").value = u.discipline;
+            document.getElementById("userEquipment").value = u.equipment;
+            document.getElementById("userGoal").value = u.goal;
+            document
+              .querySelectorAll('input[name="injury"]')
+              .forEach(
+                (cb) => (cb.checked = state.injuries.includes(cb.value)),
+              );
+
+            document.getElementById("authHeaderBtn").textContent =
+              `👤 ${u.name}`;
+            document.getElementById("logoutBtn").style.display = "inline-flex";
+          }
+        } catch (e) {}
+        renderWorkouts();
+        loadWorkoutIntoCompanion("w1");
+        renderNutrition();
+        renderMeasurements();
+        updateTrackerUI();
+      }
+
+      // --- Auth Handlers ---
+      function switchAuthTab(tab) {
+        document.getElementById("registerForm").style.display =
+          tab === "reg" ? "block" : "none";
+        document.getElementById("loginForm").style.display =
+          tab === "login" ? "block" : "none";
+        document
+          .getElementById("tabRegBtn")
+          .classList.toggle("active", tab === "reg");
+        document
+          .getElementById("tabLoginBtn")
+          .classList.toggle("active", tab === "login");
+      }
+
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const res = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: document.getElementById("regName").value,
+              contact: document.getElementById("regContact").value,
+              password: document.getElementById("regPass").value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) return alert(data.error);
+          alert(data.message);
+          closeModal("authModal");
+          loadUserSession();
+        });
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contact: document.getElementById("loginContact").value,
+              password: document.getElementById("loginPass").value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) return alert(data.error);
+          alert(data.message);
+          closeModal("authModal");
+          loadUserSession();
+        });
+
+      async function logoutUser() {
+        await fetch("/api/logout", { method: "POST" });
+        location.reload();
+      }
+
+      // --- Workouts Database ---
+      const workoutsDB = [
+        {
+          id: "w1",
+          title: "برنامج البناء الكلاسيكي بالبار",
+          equipment: "barbell",
+          equipLabel: "الشفت والأوزان الحرة",
+          category: "youth",
+          catLabel: "الشباب والرجال",
+          discipline: "كمال أجسام & قوة",
+          exercises: [
+            {
+              name: "سكوات بالبار الحر",
+              sets: "4×8",
+              swap: "دفع الأرجل على الآلة",
+              safeFor: { knee: false, back: false, shoulder: true },
+              kneeAlt: "جسر الأرداف",
+              backAlt: "سكوات مسنود على الحائط",
+            },
+            {
+              name: "بنش برس مستوي بالبار",
+              sets: "4×8",
+              swap: "ضغط صدر بالدامبلز",
+              safeFor: { knee: true, back: true, shoulder: false },
+              shoulderAlt: "ضغط صدر بالآلة بمدى آمن",
+            },
+            {
+              name: "ديدليفت تقليدي",
+              sets: "3×6",
+              swap: "سحب أرضي بالكيبل",
+              safeFor: { knee: true, back: false, shoulder: true },
+              backAlt: "تمرين تقوية الجذع Bird-Dog",
+            },
+            {
+              name: "تجديف بالبار",
+              sets: "4×10",
+              swap: "سحب ظهر بالآلة جالساً",
+              safeFor: { knee: true, back: false, shoulder: true },
+              backAlt: "سحب كيبل بمسند صدر",
+            },
+          ],
+        },
+        {
+          id: "w2",
+          title: "نحت وتنسيق القوام داخل الصالة",
+          equipment: "gym",
+          equipLabel: "تمارين الصالة",
+          category: "women",
+          catLabel: "الفتيات",
+          discipline: "فيتنس & لياقة",
+          exercises: [
+            {
+              name: "هيب ثرست",
+              sets: "4×12",
+              swap: "رفرفة أرداف على الكيبل",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "سحب أمامي عريض",
+              sets: "3×12",
+              swap: "سحب ظهر بالدامبلز",
+              safeFor: { knee: true, back: true, shoulder: false },
+              shoulderAlt: "سحب كيبل ضيق",
+            },
+            {
+              name: "لانجز متبادل",
+              sets: "3×12",
+              swap: "سكوات صندوقي",
+              safeFor: { knee: false, back: true, shoulder: true },
+              kneeAlt: "جهاز أبداكشن أرداف",
+            },
+            {
+              name: "بلانك للبطن",
+              sets: "3×45 ث",
+              swap: "كرانش عكسي",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+          ],
+        },
+        {
+          id: "w3",
+          title: "تحدي الدامبلز فقط",
+          equipment: "dumbbells",
+          equipLabel: "الدامبلز فقط",
+          category: "youth",
+          catLabel: "الشباب والرجال",
+          discipline: "كمال أجسام",
+          exercises: [
+            {
+              name: "غوبلت سكوات بالدامبل",
+              sets: "4×12",
+              swap: "هيب ثرست بالدامبل",
+              safeFor: { knee: false, back: true, shoulder: true },
+              kneeAlt: "ديدليفت روماني خفيف",
+            },
+            {
+              name: "ضغط صدر بالدامبلز",
+              sets: "4×10",
+              swap: "تمرين الضغط",
+              safeFor: { knee: true, back: true, shoulder: false },
+              shoulderAlt: "تفتيح أرضي خفيف",
+            },
+            {
+              name: "تجديف بالدامبل يد واحدة",
+              sets: "3×12",
+              swap: "رفرفة خلفية",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "بايسبس تبادل",
+              sets: "3×12",
+              swap: "ترايسبس بالدامبل",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+          ],
+        },
+        {
+          id: "w4",
+          title: "تأسيس آمن بالآلات لكبار السن",
+          equipment: "machines",
+          equipLabel: "تمارين الآلات",
+          category: "seniors",
+          catLabel: "كبار السن",
+          discipline: "لياقة وقوة آمنة",
+          exercises: [
+            {
+              name: "دفع الأرجل على الآلة",
+              sets: "3×12",
+              swap: "ثني الركبة جالساً",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "سحب أفقي بمسند صدر",
+              sets: "3×12",
+              swap: "سحب أمامي خفيف",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "ضغط صدر آلة",
+              sets: "3×12",
+              swap: "تفتيح صدر آلة",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "دراجة ثابتة متزنة",
+              sets: "15 دقيقة",
+              swap: "مشي معتدل",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+          ],
+        },
+        {
+          id: "w5",
+          title: "كاليسثينكس حرة بوزن الجسم",
+          equipment: "bodyweight",
+          equipLabel: "حرة بوزن الجسم",
+          category: "teens",
+          catLabel: "المراهقين",
+          discipline: "تحمل ولياقة",
+          exercises: [
+            {
+              name: "تمرين الضغط (Push-ups)",
+              sets: "4×10",
+              swap: "ضغط مائل على طاولة",
+              safeFor: { knee: true, back: true, shoulder: false },
+              shoulderAlt: "ضغط على الركبتين",
+            },
+            {
+              name: "سكوات بوزن الجسم",
+              sets: "4×15",
+              swap: "جلوس على الحائط",
+              safeFor: { knee: false, back: true, shoulder: true },
+              kneeAlt: "جسر الأرداف",
+            },
+            {
+              name: "سحب أفقي تحت طاولة",
+              sets: "3×8",
+              swap: "سوبرمان للظهر",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "قفز الحبل",
+              sets: "10 دقائق",
+              swap: "مشي سريع في المكان",
+              safeFor: { knee: false, back: true, shoulder: true },
+              kneeAlt: "مشي دون قفز",
+            },
+          ],
+        },
+        {
+          id: "w6",
+          title: "كروس فيت منزلي عالي الحرق",
+          equipment: "home",
+          equipLabel: "تمارين في المنزل",
+          category: "women",
+          catLabel: "الفتيات",
+          discipline: "كروس فيت & تحمل",
+          exercises: [
+            {
+              name: "بيربي",
+              sets: "4×10",
+              swap: "سكوات بدون قفز",
+              safeFor: { knee: false, back: false, shoulder: true },
+              kneeAlt: "مشي سريع بالمكان",
+              backAlt: "رفع ركبة واقفاً",
+            },
+            {
+              name: "متسلقي الجبال",
+              sets: "4×30 ث",
+              swap: "دراجة بطن",
+              safeFor: { knee: true, back: true, shoulder: false },
+              shoulderAlt: "كرانش بطن",
+            },
+            {
+              name: "جسر الأرداف",
+              sets: "4×15",
+              swap: "رفرفة ساق جانبية",
+              safeFor: { knee: true, back: true, shoulder: true },
+            },
+            {
+              name: "ترايسبس ديبس على كرسي",
+              sets: "3×12",
+              swap: "ضغط ضيق على الحائط",
+              safeFor: { knee: true, back: true, shoulder: false },
+              shoulderAlt: "ضغط ضيق على الحائط",
+            },
+          ],
+        },
+      ];
+
+      let activeEquip = "all",
+        activeCat = "all";
+      let activeWorkout = JSON.parse(JSON.stringify(workoutsDB[0]));
+
+      function renderWorkouts() {
+        const container = document.getElementById("workoutsContainer");
+        container.innerHTML = "";
+        const filtered = workoutsDB.filter(
+          (w) =>
+            (activeEquip === "all" || w.equipment === activeEquip) &&
+            (activeCat === "all" || w.category === activeCat),
+        );
+        filtered.forEach((w) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.cssText =
+            "display:flex;flex-direction:column;justify-content:space-between;";
+          card.innerHTML = `
+          <div>
+            <div class="tag-row"><span class="tag accent">${w.equipLabel}</span><span class="tag">${w.catLabel}</span><span class="tag">${w.discipline}</span></div>
+            <h3>${w.title}</h3>
+            <ul style="padding-right:1.1rem;color:var(--text-muted);font-size:0.88rem;margin:0.8rem 0 1.2rem;">
+              ${w.exercises.map((ex) => `<li>${ex.name} (${ex.sets})</li>`).join("")}
+            </ul>
+          </div>
+          <a href="#gym-companion" class="btn btn-outline btn-sm" onclick="loadWorkoutIntoCompanion('${w.id}')">⚡ تحميل في مرافق الجيم</a>
+        `;
+          container.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll("#equipmentFilters .chip").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("#equipmentFilters .chip")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeEquip = b.dataset.filter;
+          renderWorkouts();
+        }),
+      );
+      document.querySelectorAll("#categoryFilters .chip").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("#categoryFilters .chip")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeCat = b.dataset.cat;
+          renderWorkouts();
+        }),
+      );
+
+      function loadWorkoutIntoCompanion(id) {
+        const found = workoutsDB.find((w) => w.id === id) || workoutsDB[0];
+        activeWorkout = JSON.parse(JSON.stringify(found));
+        activeWorkout.exercises = activeWorkout.exercises.map((ex) => {
+          let a = { ...ex, swappedNotice: "" };
+          if (
+            state.injuries.includes("knee") &&
+            ex.safeFor &&
+            !ex.safeFor.knee &&
+            ex.kneeAlt
+          ) {
+            a.name = ex.kneeAlt;
+            a.swappedNotice = "آمن للركبة";
+          } else if (
+            state.injuries.includes("back") &&
+            ex.safeFor &&
+            !ex.safeFor.back &&
+            ex.backAlt
+          ) {
+            a.name = ex.backAlt;
+            a.swappedNotice = "آمن للظهر";
+          } else if (
+            state.injuries.includes("shoulder") &&
+            ex.safeFor &&
+            !ex.safeFor.shoulder &&
+            ex.shoulderAlt
+          ) {
+            a.name = ex.shoulderAlt;
+            a.swappedNotice = "آمن للكتف";
+          }
+          return a;
+        });
+        renderActiveCompanion();
+      }
+
+      function showExerciseImage(name) {
+        document.getElementById("imgModalTitle").textContent =
+          `التوضيح الحركي: ${name}`;
+        document.getElementById("exercisePreviewImg").src =
+          `/api/exercise-image?name=${encodeURIComponent(name)}`;
+        openModal("imageModal");
+      }
+
+      function swapSingleExercise(idx) {
+        const ex = activeWorkout.exercises[idx];
+        [ex.name, ex.swap] = [ex.swap, ex.name];
+        ex.swappedNotice = "تم التبديل يدوياً";
+        renderActiveCompanion();
+      }
+
+      async function logSetOverload(idx) {
+        const w = parseFloat(
+          document.getElementById(`exWeight_${idx}`).value || 0,
+        );
+        const r = parseInt(document.getElementById(`exReps_${idx}`).value || 0);
+        const rpe = document.getElementById(`exRpe_${idx}`).value;
+        const box = document.getElementById("overloadSuggestionBox");
+        const exName = activeWorkout.exercises[idx].name;
+
+        if (rpe === "easy") {
+          box.innerHTML = `🚀 <strong>الزيادة التدريجية (${exName}):</strong> أنهيت ${w} كغم بسهولة! الهدف القادم: <strong style="color:var(--success);">${(w + 2.5).toFixed(1)} كغم</strong>.`;
+          state.overloadUnlocked = true;
+          updateBadges();
+          syncProgressToServer();
+        } else {
+          box.innerHTML = `✅ تم تسجيل ${w} كغم × ${r} عدة لتمرين (${exName}).`;
+        }
+        setTimer(60);
+        startTimer();
+      }
+
+      function renderActiveCompanion() {
+        document.getElementById("activeWorkoutTitle").textContent =
+          activeWorkout.title + (state.ramadanMode ? " (رمضان -20%)" : "");
+        document.getElementById("activeInjuryNotice").textContent = state
+          .injuries.length
+          ? `🩺 الفلتر الطبي نشط: ${state.injuries.join("، ")}`
+          : "لا توجد قيود طبية";
+        const list = document.getElementById("activeExercisesList");
+        list.innerHTML = activeWorkout.exercises
+          .map(
+            (ex, idx) => `
+        <div class="exercise-row">
+          <div class="exercise-top">
+            <div><strong>${idx + 1}. ${ex.name}</strong> <span class="tag accent">${ex.sets}</span> ${ex.swappedNotice ? `<span class="tag safe">${ex.swappedNotice}</span>` : ""}</div>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn btn-outline btn-sm" onclick="showExerciseImage('${ex.name}')">🖼️ صورة</button>
+              <button class="btn btn-outline btn-sm" onclick="swapSingleExercise(${idx})">🔄 تبديل</button>
+            </div>
+          </div>
+          <div class="exercise-log">
+            <input type="number" id="exWeight_${idx}" value="20" step="2.5">
+            <input type="number" id="exReps_${idx}" value="10">
+            <select id="exRpe_${idx}"><option value="easy">سهل</option><option value="med" selected>متوسط</option><option value="hard">صعب</option></select>
+            <button class="btn btn-primary btn-sm" onclick="logSetOverload(${idx})">✔ تسجيل + راحة</button>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      // --- Smart Rest Timer ---
+      let timerSeconds = 60,
+        timerInterval = null;
+      function playBeep() {
+        try {
+          const c = new (window.AudioContext || window.webkitAudioContext)();
+          const o = c.createOscillator();
+          o.frequency.value = 880;
+          o.connect(c.destination);
+          o.start();
+          o.stop(c.currentTime + 0.3);
+        } catch (e) {}
+      }
+      function updateTimerDisplay() {
+        document.getElementById("timerDisplay").textContent =
+          `${String(Math.floor(timerSeconds / 60)).padStart(2, "0")}:${String(timerSeconds % 60).padStart(2, "0")}`;
+      }
+      function setTimer(s) {
+        pauseTimer();
+        timerSeconds = s;
+        updateTimerDisplay();
+      }
+      function pauseTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      function resetTimer() {
+        setTimer(60);
+      }
+      function startTimer() {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            pauseTimer();
+            playBeep();
+            alert("⏰ انتهى وقت الراحة!");
+          }
+        }, 1000);
+      }
+
+      // --- Assessment Form ---
+      document
+        .getElementById("assessmentForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          state.name =
+            document.getElementById("userName").value.trim() || "بطل";
+          state.category = document.getElementById("userCategory").value;
+          state.age = parseInt(document.getElementById("userAge").value);
+          state.weight = parseFloat(
+            document.getElementById("userWeight").value,
+          );
+          state.height = parseFloat(
+            document.getElementById("userHeight").value,
+          );
+          const discipline = document.getElementById("userDiscipline").value;
+          const equip = document.getElementById("userEquipment").value;
+          const goal = document.getElementById("userGoal").value;
+          state.injuries = Array.from(
+            document.querySelectorAll('input[name="injury"]:checked'),
+          ).map((c) => c.value);
+
+          const bmi = (state.weight / Math.pow(state.height / 100, 2)).toFixed(
+            1,
+          );
+          const bmr =
+            10 * state.weight +
+            6.25 * state.height -
+            5 * state.age +
+            (state.category === "women" ? -161 : 5);
+          let tdee = Math.round(bmr * 1.45);
+          if (goal === "bulk") tdee += 350;
+          if (goal === "cut") tdee -= 400;
+          const prot = Math.round(state.weight * 2);
+          const fat = Math.round((tdee * 0.25) / 9);
+          const carbs = Math.max(
+            60,
+            Math.round((tdee - (prot * 4 + fat * 9)) / 4),
+          );
+
+          document.getElementById("resultIntro").innerHTML =
+            `مرحباً <strong>${state.name}</strong>، تم تحليل بياناتك ${state.loggedIn ? "وحفظها في قاعدة البيانات ✅" : "(سجّل حساباً لحفظها دائماً)"}.`;
+          document.getElementById("bmiVal").textContent = bmi;
+          document.getElementById("calVal").textContent = tdee;
+          document.getElementById("waterVal").textContent =
+            (state.weight * 0.035).toFixed(1) + " لتر";
+          document.getElementById("protVal").textContent = prot;
+          document.getElementById("carbVal").textContent = carbs;
+          document.getElementById("fatVal").textContent = fat;
+          document.getElementById("safetyMessage").textContent = state.injuries
+            .length
+            ? `حماية مفعّلة لـ (${state.injuries.join("، ")})`
+            : "جميع التمارين مفتوحة بأمان.";
+          document.getElementById("planRecommendation").textContent =
+            `خطة الكورس الأول المجاني مجهزة الآن في مرافق الجيم بالأسفل.`;
+
+          if (state.loggedIn) {
+            await fetch("/api/profile", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: state.name,
+                category: state.category,
+                age: state.age,
+                weight: state.weight,
+                height: state.height,
+                discipline,
+                equipment: equip,
+                goal,
+                injuries: state.injuries,
+              }),
+            });
+          }
+
+          loadWorkoutIntoCompanion(
+            (workoutsDB.find((w) => w.equipment === equip) || workoutsDB[0]).id,
+          );
+          renderNutrition();
+          updateTrackerUI();
+        });
+
+      // --- AI Coach Chat ---
+      function askQuickCoach(text) {
+        document.getElementById("aiQuestionInput").value = text;
+        document
+          .getElementById("aiCoachForm")
+          .dispatchEvent(new Event("submit"));
+      }
+
+      document
+        .getElementById("aiCoachForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const input = document.getElementById("aiQuestionInput");
+          const q = input.value.trim();
+          if (!q) return;
+          input.value = "";
+
+          const box = document.getElementById("aiMessages");
+          box.innerHTML += `<div class="msg user">${q}</div>`;
+          const loadingId = "msg_" + Date.now();
+          box.innerHTML += `<div class="msg bot" id="${loadingId}">⏳ جاري تحليل بياناتك والإجابة...</div>`;
+          box.scrollTop = box.scrollHeight;
+
+          try {
+            const res = await fetch("/api/ai-coach", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                question: q,
+                ramadanMode: state.ramadanMode,
+                profile: {
+                  name: state.name,
+                  age: state.age,
+                  weight: state.weight,
+                  height: state.height,
+                  category: state.category,
+                  injuries: state.injuries,
+                },
+              }),
+            });
+            const data = await res.json();
+            document.getElementById(loadingId).textContent = data.answer;
+          } catch (err) {
+            document.getElementById(loadingId).textContent =
+              "تعذر الاتصال بالسيرفر، تأكد من تشغيل app.py.";
+          }
+          box.scrollTop = box.scrollHeight;
+        });
+
+      // --- Nutrition ---
+      function setRamadanMode(v) {
+        state.ramadanMode = v;
+        document.getElementById("btnNormalMode").className = v
+          ? "toggle-btn"
+          : "toggle-btn active";
+        document.getElementById("btnRamadanMode").className = v
+          ? "toggle-btn ramadan-active"
+          : "toggle-btn";
+        renderNutrition();
+        renderActiveCompanion();
+      }
+      function setBudgetMode(m) {
+        state.budgetMode = m;
+        document.getElementById("btnBudgetEco").className =
+          m === "eco" ? "toggle-btn active" : "toggle-btn";
+        document.getElementById("btnBudgetPro").className =
+          m === "pro" ? "toggle-btn active" : "toggle-btn";
+        renderNutrition();
+      }
+      function renderNutrition() {
+        const isRam = state.ramadanMode,
+          isEco = state.budgetMode === "eco";
+        const plans = [
+          {
+            cat: "الشباب والرجال",
+            goal: "ضخامة وقوة",
+            meals: isRam
+              ? [
+                  `<b>الإفطار:</b> تمر + ${isEco ? "دجاج وأرز وعدس" : "ستيك وبطاطا حلوة"}.`,
+                  `<b>السحور:</b> ${isEco ? "جبن قريش وبيض وخبز شعير" : "زبادي يوناني وأفوكادو"}.`,
+                ]
+              : [
+                  `<b>الإفطار:</b> ${isEco ? "4 بيضات وشوفان" : "أومليت وأفوكادو"}.`,
+                  `<b>الغداء:</b> ${isEco ? "صدر دجاج وأرز" : "سلمون وكينوا"}.`,
+                ],
+          },
+          {
+            cat: "الفتيات",
+            goal: "نحت وتناسق",
+            meals: isRam
+              ? [
+                  `<b>الإفطار:</b> شوربة + ${isEco ? "دجاج وبرغل" : "سلمون وكينوا"}.`,
+                  `<b>السحور:</b> ${isEco ? "لبنة وبيض وخيار" : "زبادي يوناني وبذور شيا"}.`,
+                ]
+              : [
+                  `<b>الإفطار:</b> ${isEco ? "بيض ولبنة وتوست أسمر" : "زبادي يوناني وتوت"}.`,
+                  `<b>الغداء:</b> ${isEco ? "دجاج مشوي وسلطة" : "ديك رومي وهليون"}.`,
+                ],
+          },
+          {
+            cat: "المراهقين وكبار السن",
+            goal: "نمو آمن / مفاصل",
+            meals: [
+              `<b>الإفطار:</b> ${isEco ? "بيض وحليب وتمر" : "عجة خضار بزيت الزيتون"}.`,
+              `<b>الغداء:</b> ${isEco ? "سمك أو دجاج مع شوربة عدس" : "سمك أبيض وخضار بالبخار"}.`,
+            ],
+          },
+        ];
+        document.getElementById("nutritionContainer").innerHTML = plans
+          .map(
+            (p) => `
+        <div class="card">
+          <div class="tag-row"><span class="tag accent">${p.cat}</span><span class="tag ${isRam ? "warn" : "safe"}">${isRam ? "🌙 رمضان" : "☀️ عادي"}</span></div>
+          <h3>${p.goal}</h3>
+          <div style="margin-top:0.8rem;border-top:1px solid var(--border);padding-top:0.8rem;font-size:0.88rem;color:#cbd5e1;">
+            ${p.meals.map((m) => `<p style="margin-bottom:0.5rem;">${m}</p>`).join("")}
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        const tag = document.getElementById("suppAgeTag"),
+          adv = document.getElementById("supplementsAdvice");
+        if (state.category === "teens" || state.age < 18) {
+          tag.textContent = "المراهقين (< 18)";
+          adv.textContent =
+            "🚫 يُمنع استخدام المنبهات وحوارق الدهون؛ اعتمد على الأكل الطبيعي فقط.";
+        } else if (state.category === "seniors" || state.age >= 50) {
+          tag.textContent = "كبار السن (+50)";
+          adv.textContent =
+            "✅ التركيز على فيتامين D3، أوميغا 3، والمغنيسيوم لصحة العظام والمفاصل.";
+        } else {
+          tag.textContent = "البالغين";
+          adv.textContent =
+            "✅ الكرياتين (5 جم يومياً)، بروتين واي لسد العجز، وأوميغا 3.";
+        }
+      }
+      function openGroceryModal() {
+        const items =
+          state.budgetMode === "eco"
+            ? [
+                "صدور دجاج 1.5 كغم",
+                "بيض 30 حبة",
+                "عدس وأرز وشوفان",
+                "لبن وتمر وخضار",
+              ]
+            : [
+                "سلمون ولحم صافي",
+                "زبادي يوناني وأفوكادو",
+                "كينوا وبذور شيا",
+                "توت ومكسرات نية",
+              ];
+        document.getElementById("groceryListItems").innerHTML = items
+          .map(
+            (i) =>
+              `<label class="check-pill" style="border-radius:10px;padding:0.6rem;"><input type="checkbox"> ${i}</label>`,
+          )
+          .join("");
+        openModal("groceryModal");
+      }
+
+      // --- Measurements & Badges ---
+      function renderMeasurements() {
+        document.getElementById("measureTableBody").innerHTML =
+          state.measurements
+            .slice(-5)
+            .reverse()
+            .map(
+              (m) =>
+                `<tr><td>${m.date}</td><td>${m.w} كغم</td><td>${m.waist} سم</td><td>${m.chest} سم</td><td>${m.arm} سم</td></tr>`,
+            )
+            .join("");
+        updateBadges();
+      }
+      document
+        .getElementById("measureForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const entry = {
+            w: parseFloat(document.getElementById("mWeight").value),
+            waist: parseFloat(document.getElementById("mWaist").value),
+            chest: parseFloat(document.getElementById("mChest").value),
+            arm: parseFloat(document.getElementById("mArm").value),
+          };
+          if (state.loggedIn) {
+            const res = await fetch("/api/measurements", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(entry),
+            });
+            const data = await res.json();
+            if (data.measurements) state.measurements = data.measurements;
+          } else {
+            state.measurements.push({ date: "اليوم", ...entry });
+            alert(
+              "تم الحفظ مؤقتاً؛ سجّل دخولك لحفظ القياسات في قاعدة البيانات الدائمة.",
+            );
+          }
+          renderMeasurements();
+        });
+
+      function updateBadges() {
+        if (state.sessions >= 5)
+          document.getElementById("badge2").classList.add("unlocked");
+        if (state.measurements.length >= 2)
+          document.getElementById("badge3").classList.add("unlocked");
+        if (state.overloadUnlocked)
+          document.getElementById("badge4").classList.add("unlocked");
+        document.getElementById("streakCounter").textContent =
+          `🔥 سلسلة الالتزام: ${state.streak} أيام`;
+      }
+
+      // --- Progress & Upgrade ---
+      async function syncProgressToServer() {
+        if (!state.loggedIn) return;
+        await fetch("/api/progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessions: state.sessions,
+            streak: state.streak,
+            frozen: state.frozen,
+            overload_unlocked: state.overloadUnlocked,
+          }),
+        });
+      }
+      function updateTrackerUI() {
+        const pct = Math.min(100, Math.round((state.sessions / 12) * 100));
+        document.getElementById("sessionsCount").textContent = state.sessions;
+        document.getElementById("progressPercent").textContent = pct + "%";
+        document.getElementById("progressBar").style.width = pct + "%";
+        document.getElementById("trackerTitle").textContent =
+          `لوحة متابعة المتدرب: ${state.name}`;
+        document.getElementById("trackerSubtitle").textContent =
+          `الكورس ${state.course} — ${state.frozen ? "❄️ مجمد" : "🟢 نشط"}`;
+        document.getElementById("freezeBtn").textContent = state.frozen
+          ? "▶️ فك التجميد"
+          : "❄️ تجميد الكورس";
+      }
+      function logSession() {
+        if (state.frozen) return alert("الكورس مجمد حالياً!");
+        state.sessions = state.sessions < 12 ? state.sessions + 1 : 12;
+        state.streak++;
+        updateTrackerUI();
+        updateBadges();
+        syncProgressToServer();
+      }
+      function toggleFreeze() {
+        state.frozen = !state.frozen;
+        updateTrackerUI();
+        syncProgressToServer();
+      }
+
+      let pendingCourse = { num: 2, price: 2.99 };
+      function openPaymentModal(num, price) {
+        pendingCourse = { num, price };
+        document.getElementById("payModalTitle").textContent =
+          `ترقية إلى الكورس ${num}`;
+        document.getElementById("payModalDesc").textContent =
+          `الرسوم الرمزية: $${price} (~${Math.round(price * 1320)} دينار عراقي).`;
+        openModal("paymentModal");
+      }
+      async function completePayment(method) {
+        if (state.loggedIn) {
+          const res = await fetch("/api/upgrade", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              course_level: pendingCourse.num,
+              amount: pendingCourse.price,
+              method,
+            }),
+          });
+          const data = await res.json();
+          alert(data.message || data.error);
+        } else {
+          alert(
+            `تمت التجربة عبر ${method}. سجّل دخولك لتوثيق الترقية في قاعدة البيانات!`,
+          );
+        }
+        state.course = pendingCourse.num;
+        state.sessions = 0;
+        state.frozen = false;
+        closeModal("paymentModal");
+        updateTrackerUI();
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      loadUserSession();
+    </script>
+  </body>
+</html>

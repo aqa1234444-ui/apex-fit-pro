@@ -1,0 +1,12 @@
+{
+  "name": "APEX FIT PRO | منظومة التدريب والتغذية الذكية",
+  "short_name": "APEX FIT",
+  "description": "منصة شاملة لكمال الأجسام واللياقة والتغذية لجميع الأعمار والمعدات",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090c12",
+  "theme_color": "#e63946",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl"
+}
